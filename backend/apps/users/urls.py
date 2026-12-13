@@ -22,5 +22,6 @@ urlpatterns = [
     path ("github/update/", views.github_save_profile, name = "update-github-profile"),
     path ("change-pass/", views.update_password, name = "update-password"),
     path ("delete/", views.delete_profile, name = "delete-profile"),
+    path ("", include ("apps.users.dashboard.urls"))
     #?path ("api/", include (router.urls))
 ]

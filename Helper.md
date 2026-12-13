@@ -755,3 +755,21 @@ Nazzych, якщо ти дотримуєшся стилю як на фото — 
 
 
 
+Підключення до бази PostgreSQL
+DATABASE_URL="postgresql://postgres:123456@localhost:5432/CodeVerse?schema=public"
+
+JWT секрети
+JWT_ACCESS_SECRET=access-secret
+JWT_REFRESH_SECRET=refresh-secret
+
+Cookie домен (для продакшну можна вказати свій домен)
+COOKIE_DOMAIN="localhost"
+
+
+GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET=YOUR_GOOGLE_CLIENT_SECRET
+NEXTAUTH_SECRET=123456
+NEXTAUTH_URL=http://localhost:3000/
+
+GITHUB_CLIENT_ID=Ov23liTUqYcMuSdeuY9Q
+GITHUB_CLIENT_SECRET=fd8861fbd4a31f7ec955e2b0368f42b1a8609cb3

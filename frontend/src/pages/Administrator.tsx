@@ -9,6 +9,7 @@ import { ChallangeManage } from '../components/shared/modal/modals/admin/Challan
 import { ChallengeCard } from '../components/shared/cards/ChallengeCard';
 import { useToast } from '../providers/MessageProvider'
 import { Tasks } from '../types/tasks';
+import { getLanguageOptions } from '../lib/language';
 import { tasksList } from '../api/tasks';
 import { LoadingSpinner } from '../components/LoadingSpinner'
 import {
@@ -465,10 +466,7 @@ export function AdminPanel() {
                                     className="w-full lg:w-[150px] nz-background-accent rounded-xl"
                                     placeholder="Language"
                                     options={[
-                                        { value: 'JavaScript', label: 'JavaScript' },
-                                        { value: 'Python', label: 'Python' },
-                                        { value: 'TypeScript', label: 'TypeScript' },
-                                        { value: 'Java', label: 'Java' },
+                                        ...getLanguageOptions(['js', 'py', 'ts', 'java'])
                                     ]}
                                     value={language}
                                     onChange={(value) => setLanguage(value)}

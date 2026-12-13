@@ -16,7 +16,7 @@ export function LoadingSpinner({ size = 16, text }: LoadingSpinnerProps) {
 export function Skeleton({ className }: { className?: string }) {
     return (
         <div
-        className={`animate-pulse bg-gray-700 rounded ${className}`}
+        className={`animate-pulse bg-slate-200 dark:bg-slate-700 rounded ${className}`}
         />
     );
 }

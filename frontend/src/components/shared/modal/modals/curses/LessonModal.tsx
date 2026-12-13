@@ -159,7 +159,7 @@ export function LessonViewerModal({
                                         <Image
                                             src={currentLesson.url} 
                                             alt={currentLesson.title.slice(0, 2).toUpperCase()}
-                                            className="w-full max-h-[460px] object-contain nz-background-secondary"
+                                            className="w-full h-full max-h-[465px] object-contain nz-background-secondary"
                                         />
                                     )}
                                 </div>
@@ -167,6 +167,7 @@ export function LessonViewerModal({
 
                             {/* Text Content */}
                             <article className="prose prose-invert max-w-none mb-12">
+                                <label className='text-md font-bold nz-text-muted'>• Lesson material:</label>
                                 <p className="text-lg leading-relaxed whitespace-pre-wrap">
                                     {currentLesson.content}
                                 </p>

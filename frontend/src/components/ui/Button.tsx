@@ -4,7 +4,7 @@ import { cn } from '../../lib/cn'
 import { ButtonProps } from '../../types/componentsUI'
 
 const variantStyles: Record<NonNullable<ButtonProps['variant']>, string> = {
-    btn_glass: 'nz-glass nz-foreground hover:nz-bg-hover hover:nz-text-hover',
+    btn_glass: 'nz-glass text-zinc-300 hover:nz-bg-hover hover:nz-text-hover',
     btn_primary: 'nz-background-primary nz-text-primary hover:nz-bg-hover hover:nz-text-hover',
     btn_accent: 'nz-background-accent nz-text-accent hover:nz-bg-hover hover:nz-text-hover',
     btn_secondary: 'nz-background-secondary nz-text-secondary hover:nz-bg-hover hover:nz-text-hover',

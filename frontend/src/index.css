@@ -3,47 +3,51 @@
 /** === CSS Variables === */
 /* 🌞 Light Theme */
 :root {
-    /* Base */
-    --background-primary: #f9fafb;   /* найсвітліший — фон сторінки */
-    --background-accent:  #f0f2f5;   /* світлий, але вже помітно темніший */
-    --background-secondary: #d4d7dd; /* ще темніший — секції, панелі */
-    --background-muted:    #aeb3bb;  /* найтемніший — неактивні елементи */
+    /* Base & Surfaces (Тепла затишна основа) */
+    --background-primary: #fdfbf7;   /* Ніжний кремовий фон (Ivory/Cream) */
+    --background-accent:  #ffffff;   /* Чисто білий для карток і контенту */
+    --background-secondary: #f7f4ed; /* Насиченіший кремовий для сайдбарів та панелей */
+    --background-muted:    #ede8df;  /* Теплий сіро-бежевий для розділювачів */
 
-    --foreground: #111827; /* text-gray-900 — основний текст */
+    --foreground: #1c1917;           /* Stone 900: глибокий теплий чорно-коричневий для тексту */
 
-    /* Brand */
-    --primary: #b2ebf2;              /* глибший бірюзовий */
-    --primary-foreground: #004d60;   /* темний текст */
-    --secondary: #ffe082;            /* теплий бурштиновий */
-    --secondary-foreground: #8d6e63; /* темний текст */
-    --accent: #ce93d8;               /* насичений фіолетовий */
-    --accent-foreground: #6a1b9a;    /* темний текст */
-    --muted: #94a3b8; /* bg-slate-400 — приглушений фон (краще ніж gray-400) */
-    --muted-foreground: #64748b; /* text-slate-500 — текст на muted */
-    --destructive: #be123c; /* bg-rose-700 — небезпечні дії (виразніше ніж red-800) */
-    --destructive-foreground: #fecdd3; /* text-rose-300 — текст на destructive */
+    /* Brand / Акценти (Прокачані, соковиті та не бліді софт-кольори) */
+    --primary: #ea580c;              /* Orange 600: соковитий брендовий помаранчевий */
+    --primary-foreground: #4c1d05;   /* СУПЕР-АКЦЕНТ: Глибокий, палений шоколадно-помаранчевий (екстра-чіткий) */
+    
+    --secondary: #facc15;            /* Yellow 400: сонячний жовтий */
+    --secondary-foreground: #451a03; /* СУПЕР-АКЦЕНТ: Насичений концентрований темно-коричневий */
+    
+    --accent: #a855f7;               /* Violet 500: яскравий фіолетовий */
+    --accent-foreground: #2e1065;    /* СУПЕР-АКЦЕНТ: Насичений чорно-пурпуровий (максимальний контраст) */
+    
+    --muted: #78716c;                /* Stone 500: спокійний теплий сірий */
+    --muted-foreground: #292524;     /* Екстра-темний сірий для другорядних текстів, щоб не були блідими */
+    
+    --destructive: #dc2626;          /* Чистий червоний для критичних дій */
+    --destructive-foreground: #450a0a; /* СУПЕР-АКЦЕНТ: Глибокий винно-чорний для небезпечних статусів */
 
-    /* State */
-    --info: rgba(55, 48, 163, 0.75); /* bg-indigo-800/75 — інформаційні блоки */
-    --info-foreground: #a5b4fc; /* text-indigo-300 — текст на info */
-    --success: rgba(4, 120, 87, 0.75); /* bg-emerald-800/75 — успішні дії (альтернатива jade) */
-    --success-foreground: #6ee7b7; /* text-emerald-300 — текст на success */
-    --warning: rgba(154, 52, 18, 0.75); /* bg-orange-800/75 — попередження */
-    --warning-foreground: #fdba74; /* text-orange-300 — текст на warning */
-    --disabled: rgba(63, 63, 70, 0.5); /* bg-zinc-700/50 — заблоковані елементи */
-    --disabled-foreground: #a1a1aa; /* text-zinc-400 — текст на disabled */
+    /* State / Статуси */
+    --info: #2563eb;                 
+    --info-foreground: #ffffff;      
+    --success: #16a34a;              
+    --success-foreground: #ffffff;   
+    --warning: #f97316;              
+    --warning-foreground: #ffffff;   
+    --disabled: #e7e5e4;             
+    --disabled-foreground: #a8a29e;  
 
-    /* UI */
-    --input: #f1f5f9; /* bg-slate-100 — фон інпутів (м’якше ніж gray-100) */
-    --input-foreground: #1e293b; /* text-slate-800 — текст в інпутах */
-    --border: #cbd5e1; /* bg-slate-300 — колір рамок */
-    --ring: #818cf8; /* bg-indigo-400 — фокус-ефект */
+    /* UI Elements */
+    --input: #ffffff;                
+    --input-foreground: #1c1917;     
+    --border: #e7e5e4;               
+    --ring: #fdba74;                 
 
-    /* Effects */
-    --overlay: rgba(255, 255, 255, 0.5); /* bg-white/50 — фон модалок */
-    --glass: rgba(255, 255, 255, 0.25); /* bg-white/25 — для glassmorphism */
-    --shadow: rgba(0, 0, 0, 0.1); /* bg-black/10 — м’яка тінь */
-    --highlight: #5eead4; /* bg-mint-300 — підсвітка, glow-ефекти */
+    /* Effects & Overlays */
+    --overlay: rgba(28, 25, 23, 0.4); 
+    --glass: rgba(255, 255, 255, 0.75);   
+    --shadow: rgba(68, 64, 60, 0.05);   
+    --highlight: #ffedd5;            
 }
 /* 🌚 Dark Theme */
 :root.dark {

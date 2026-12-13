@@ -1,5 +1,7 @@
+# permissions (core/permissions.py).
 from rest_framework.permissions import BasePermission
 from rest_framework import permissions
+from apps.dashboard.models import BannedUser  # або де в тебе BannedUser
 
 
 #Клас залежності авторинизованості.
@@ -34,9 +36,7 @@ class IsOwner(BasePermission):
 
 
 class IsAuthenticatedOrReadOnly(BasePermission):
-    """
-    Дозволяє читати всім, а змінювати тільки авторизованим користувачам.
-    """
+    """Дозволяє читати всім, а змінювати тільки авторизованим користувачам."""
     def has_permission(self, request, view):
         if request.method in ['GET', 'HEAD', 'OPTIONS']:
             return True
@@ -49,6 +49,19 @@ class IsAuthenticatedWithProfileOrReadOnly(IsAuthenticatedOrReadOnly):
             return True
         return super().has_permission(request, view) and hasattr(request.user, 'profile')
 IsAuthenticated = IsAuthenticatedWithProfileOrReadOnly
+
+#.
+class IsNotBanned (BasePermission):
+    """Перевіряє, чи користувач не забанений"""
+    def has_permission (self, request, view):
+        if not request.user or not request.user.is_authenticated:
+            return False
+        is_banned = BannedUser.objects.filter (
+            user = request.user, 
+            active = True
+        ).exists()
+        return not is_banned
+
 
 '''#?<
 from rest_framework.permissions import BasePermission, IsAuthenticatedOrReadOnly

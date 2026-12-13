@@ -1,7 +1,7 @@
 // pages/CourseDetailPage.tsx
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ChevronLeft, Plus, XCircle, Coins, PlayCircle, Lock, CheckCircle, ChevronUp, ChevronDown, Share2, Play, MessageCirclePlusIcon, PlusCircle, Unlock, Edit, Trash2, CopyCheck } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, Plus, XCircle, Coins, PlayCircle, Lock, CheckCircle, ChevronUp, ChevronDown, Link as LINK, Play, MessageCirclePlusIcon, PlusCircle, Unlock, Edit, Trash2, CopyCheck } from 'lucide-react';
 import { useProfile } from '../contexts/ProfileContext'
 import { useToast } from '../providers/MessageProvider';
 import { useModal } from '../hooks/useModal';
@@ -10,7 +10,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { formatDateNumeric } from '../lib/formatDate';
 import { cn } from '../lib/cn';
 import axios from 'axios';
-
 import { ImageFallback } from '../components/Image';
 import { Card, CardContent, CardHeader } from '../components/ui/Card';
 import { UserProfileModal } from '../components/shared/modal/modals/profile/UserProfileModal';
@@ -174,6 +173,7 @@ export function CoursePage() {
             <LessonManage
                 courseId={Number(course?.id)}
                 initialLessons={null}
+                lessonsLength={lessons.length}
                 onSuccess={() => {loadCourseData(); closeModal()}}
             />
         ),
@@ -196,7 +196,8 @@ export function CoursePage() {
             <LessonManage
                 courseId={Number(course?.id)}
                 initialLessons={lessons}
-                onSuccess={loadCourseData}
+                lessonsLength={lessons.length}
+                onSuccess={() => {loadCourseData(); closeModal()}}
             />
         ),
     })};
@@ -369,7 +370,7 @@ export function CoursePage() {
                                         className="mt-4 overflow-hidden"
                                     >
                                         <span className="text-xs nz-text-muted block mb-2">Description</span>
-                                        <p className="max-h-[100px] nz-background-accent text-zinc-200 p-2 leading-relaxed font-medium rounded-xl overflow-y-auto text-xs sm:text-base whitespace-pre-wrap">
+                                        <p className="max-h-[100px] nz-background-accent nz-foreground p-2 leading-relaxed font-medium rounded-xl overflow-y-auto text-xs sm:text-base whitespace-pre-wrap">
                                             {course.description || "No description available."}
                                         </p>
                                         <div className='my-4 p-2 nz-background-accent rounded-lg'>
@@ -401,7 +402,7 @@ export function CoursePage() {
                                                     </>
                                                 ) : (
                                                     <>
-                                                        <Share2 className="w-4 h-5" />Share
+                                                        <LINK className="w-4 h-5" />Share
                                                     </>
                                                 )}
                                             </Button>
@@ -482,7 +483,8 @@ export function CoursePage() {
                             </Button>
                         )}
                     </div>
-                )}            </div>
+                )}
+            </div>
 {/* Список уроків */}
             <div>
                 <div className="space-y-4">

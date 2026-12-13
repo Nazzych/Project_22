@@ -1,7 +1,6 @@
 # views.py (apps/dashboard/courses/).
 #*Підключення бібліотек.
 from django.shortcuts import get_object_or_404
-import logging
 from django.db import models, transaction
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.decorators import action
@@ -16,7 +15,7 @@ from .serializers import (
     CourseCreateUpdateSerializer,
     LessonSerializer
 )
-
+import logging
 
 #Клас пагінації для курсів.
 class AdminCoursePagination (PageNumberPagination):
@@ -65,37 +64,135 @@ class CourseViewSet (viewsets.ModelViewSet):
             details = {"title": title}
         )
 
-    # ==================== ПОВНЕ ОНОВЛЕННЯ ПОРЯДКУ УРОКІВ ====================
-    @action(detail=True, methods=["PUT"], url_path='lessons/reorder')
-    def reorder_lessons(self, request, pk=None):
-        """Повне оновлення порядку всіх уроків"""
+    # ==================== СТВОРЕННЯ НОВИХ УРОКІВ ====================
+    @action (detail = True, methods = ["POST"], url_path = "lessons")
+    def lessons (self, request, pk = None):
+        """Створення урока"""
+        course = self.get_object()
+        lessons_data = request.data
+
+        if not isinstance (lessons_data, list):
+            logging.getLogger (__name__).error ("lessons POST expected list, got: %s (type: %s)", lessons_data, type (lessons_data))
+            return Response ({"type": "error", "message": "Expected a list of lessons"}, status = status.HTTP_400_BAD_REQUEST)
+
+        result = []
+        with transaction.atomic():
+            max_order = Lesson.objects.filter (course = course).aggregate (
+                models.Max ("order")
+            )["order__max"] or 0
+
+            current_order = max_order + 1
+
+            for item in lessons_data:
+                item.pop ("id", None)
+                requested_order = item.pop ("order", None)
+
+                if requested_order is not None:
+                    try:
+                        requested_order = int (requested_order)
+                    except (TypeError, ValueError):
+                        return Response ({"type": "error", "message": "Invalid 'order' value"}, status = status.HTTP_400_BAD_REQUEST)
+
+                    if requested_order < 1:
+                        requested_order = 1
+                    if requested_order > (max_order + 1):
+                        requested_order = max_order + 1
+
+                    self._shift_lesson_range (course, requested_order, max_order, 1)
+                    current_order_for_item = requested_order
+                    max_order += 1
+                else:
+                    current_order_for_item = current_order
+
+                serializer = LessonSerializer (data = item)
+                if serializer.is_valid():
+                    serializer.save (course = course, order = current_order_for_item)
+                    result.append (serializer.data)
+                    if requested_order is None:
+                        current_order += 1
+                else:
+                    logging.getLogger (__name__).error ("lessons POST serializer invalid for item %s -> %s", item, serializer.errors)
+                    return Response ({"type": "error", "errors": serializer.errors}, status = status.HTTP_400_BAD_REQUEST)
+
+            try:
+                self._force_reorder_lessons (course)
+            except Exception:
+                logging.getLogger (__name__).exception ("Failed to force reorder lessons after create for course %s", course.id)
+
+        return Response ({
+            "type": "success",
+            "message": f"{len (result)} lessons created successfully",
+            "lessons": result
+        }, status = status.HTTP_201_CREATED)
+
+    # ==================== ПОВНЕ ОНОВЛЕННЯ УРОКІВ ====================
+    @action(detail=True, methods=["PUT"], url_path="lessons-update")
+    def update_lessons(self, request, pk=None):
+        """Повне оновлення всіх уроків із захистом від UNIQUE constraint в SQLite"""
         course = self.get_object()
         lessons_data = request.data
 
         if not isinstance(lessons_data, list):
-            return Response({"type": "error", "message": "Expected a list of lessons"}, 
-                          status=status.HTTP_400_BAD_REQUEST)
+            return Response({"type": "error", "message": "Expected a list of lessons"}, status=status.HTTP_400_BAD_REQUEST)
 
         with transaction.atomic():
-            for item in lessons_data:
+            # КРОК 1: Тимчасово скидаємо order всіх існуючих уроків у великі значення (наприклад, +1000)
+            # Це повністю звільняє індекси 1, 2, 3... для нових та оновлених уроків
+            existing_lessons = Lesson.objects.filter(course=course)
+            for lesson in existing_lessons:
+                lesson.order += 1000
+                lesson.save(update_fields=['order'])
+
+            # КРОК 2: Записуємо нові значення, надіслані з фронтенду
+            for index, item in enumerate(lessons_data, start=1):
                 lesson_id = item.get("id")
-                new_order = item.get("order")
+                # Гарантуємо, що порядок буде чітким відповідно до позиції в масиві з фронту
+                item['order'] = index 
 
-                if not lesson_id or new_order is None:
-                    return Response({"type": "error", "message": "Each lesson must have id and order"}, 
-                                  status=status.HTTP_400_BAD_REQUEST)
+                if lesson_id:
+                    lesson = get_object_or_404(Lesson, id=lesson_id, course=course)
+                    serializer = LessonSerializer(lesson, data=item, partial=True)
+                else:
+                    serializer = LessonSerializer(data=item)
 
-                Lesson.objects.filter(id=lesson_id, course=course).update(order=new_order)
+                if serializer.is_valid():
+                    serializer.save(course=course)
+                else:
+                    return Response({
+                        "type": "error",
+                        "message": "Validation error during mass update",
+                        "errors": serializer.errors
+                    }, status=status.HTTP_400_BAD_REQUEST)
 
-        # Повертаємо оновлений список уроків
-        updated_lessons = Lesson.objects.filter(course=course).order_by('order')
-        serializer = LessonSerializer(updated_lessons, many=True)
+        # Повертаємо чистий відсортований список
+        final_lessons = Lesson.objects.filter(course=course).order_by("order")
+        final_serializer = LessonSerializer(final_lessons, many=True)
 
         return Response({
             "type": "success",
-            "message": "Lessons reordered successfully",
-            "lessons": serializer.data
+            "message": "Lessons updated successfully",
+            "lessons": final_serializer.data
         }, status=status.HTTP_200_OK)
+    def _force_reorder_lessons(self, course):
+        """Перераховує порядок усіх уроків (1, 2, 3...)"""
+        lessons = list(course.lessons.all().order_by('order'))
+        
+        for new_order, lesson in enumerate(lessons, start=1):
+            if lesson.order != new_order:
+                Lesson.objects.filter(id=lesson.id).update(order=new_order)
+    def _shift_lesson_range (self, course, start, end, delta):
+        """Shift lesson orders in [start, end] by delta safely to avoid unique constraint errors.
+        If delta > 0, update from end->start. If delta < 0, update from start->end."""
+        if delta == 0 or start > end:
+            return
+
+        if delta > 0:
+            qs = Lesson.objects.filter (course = course, order__gte = start, order__lte = end).order_by ("-order")
+        else:
+            qs = Lesson.objects.filter (course = course, order__gte = start, order__lte = end).order_by ("order")
+
+        for lesson in qs.select_for_update():
+            Lesson.objects.filter (id = lesson.id).update (order = lesson.order + delta)
 
 #Видалення уроку з курсу.
     @action (detail = True, methods = ["DELETE"], url_path = "lessons/(?P<lesson_id>\\d+)")

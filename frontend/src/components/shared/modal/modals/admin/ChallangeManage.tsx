@@ -18,6 +18,7 @@ import { useToast } from '../../../../../providers/MessageProvider';
 import { useModal } from '../../../../../hooks/useModal';
 import { getCsrfToken } from '../../../../../api/auth';
 import { createTask, updateTask } from '../../../../../api/admin';
+import { getLanguageOptions } from '../../../../../lib/language';
 
 const difficultyOptions = [
     { value: 'easy', label: 'Easy' },
@@ -46,15 +47,7 @@ const pointsOptions = [
     { value: "200", label: "200 Points" },
 ];
 
-const languageOptions = [
-    { value: 'py', label: 'Python' },
-    { value: 'js', label: 'JavaScript' },
-    { value: 'ts', label: 'TypeScript' },
-    { value: 'java', label: 'Java' },
-    { value: 'cpp', label: 'C++' },
-    { value: 'c', label: 'C' },
-    { value: 'go', label: 'Go' },
-];
+const languageOptions = getLanguageOptions(['py', 'js', 'ts', 'java', 'cpp', 'c', 'go']);
 
 interface ChallangeManageProps {
     task?: any;

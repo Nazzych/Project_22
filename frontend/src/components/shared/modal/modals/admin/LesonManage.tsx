@@ -7,36 +7,42 @@ import { LoadingSpinner } from '../../../../LoadingSpinner';
 import { useToast } from '../../../../../providers/MessageProvider';
 import { useModal } from '../../../../../hooks/useModal';
 import { getCsrfToken } from '../../../../../api/auth';
+import { deleteLesson } from '../../../../../api/admin';
 import { createLessons, updateLessons } from '../../../../../api/admin';
 import { Lesson } from '../../../../../types/curses';
 import { cn } from '../../../../../lib/cn';
+import axios from 'axios';
 
 interface LessonManageProps {
     courseId: number;
+    lessonsLength: number;
     initialLessons?: Lesson[] | null;
     onSuccess: () => void;
 }
 
 export function LessonManage({ 
     courseId, 
-    initialLessons = [], 
+    initialLessons = [],
+    lessonsLength,
     onSuccess 
 }: LessonManageProps) {
     const { showToast } = useToast();
     const { closeModal } = useModal();
     const [loading, setLoading] = useState(false);
+    const [deleted, setDeleted] = useState(false);
 
     const initial = Array.isArray(initialLessons) ? initialLessons : initialLessons ? [initialLessons] : [];
+    const lengthLessons = lessonsLength + 1
 
     const [lessons, setLessons] = useState<Lesson[]>(() => {
         const base = initial.length > 0 ? initial : [{
-            id: Date.now().toString(),
+            id: '',
             title: '',
             content: '',
             url: '',
-            order: 1
+            order: lengthLessons
         }];
-        return [...base].sort((a, b) => (a.order || 0) - (b.order || 0));
+        return [...base].sort((a, b) => (a.order || lengthLessons) - (b.order || lengthLessons));
     });
 
     // Допоміжна функція сортування
@@ -48,7 +54,7 @@ export function LessonManage({
         setLessons(prev => {
             const maxOrder = Math.max(...prev.map(l => l.order || 0), 0);
             const newLesson: Lesson = {
-                id: Date.now().toString(),
+                id: '',
                 title: '',
                 content: '',
                 url: '',
@@ -58,17 +64,34 @@ export function LessonManage({
         });
     };
 
-    const removeLesson = (id: string) => {
+    const removeLesson = async (lesson_id: string) => {
         if (lessons.length === 1) {
             showToast('warning', 'Minimum one lesson', 'You need to keep at least one lesson.');
             return;
         }
-        setLessons(prev => sortLessons(prev.filter(l => l.id !== id)));
+        
+        try {
+            if (courseId && lesson_id) {
+                await getCsrfToken();
+                await deleteLesson(Number(courseId), Number(lesson_id));
+                showToast('info', 'Lesson deleted', 'Your lesson has been successfully deleted.');
+                setLessons(lessons.filter((lesson: Lesson) => lesson.id !== lesson_id));
+                setDeleted(true);
+            }
+        } catch (err) {
+            console.error('Error deleting lesson:', err);
+            if (axios.isAxiosError(err) && err.response?.data) {
+                const { type, message } = err.response.data;
+                showToast(type || 'error', 'Deleting failed', message || 'Unknown error');
+            } else {
+                showToast('error', 'Deleting failed', 'Something went wrong while deleting your lesson.');
+            }
+        }
     };
 
-    const updateLesson = (id: string, field: keyof Lesson, value: string | number) => {
-        setLessons(prev => prev.map(lesson =>
-            lesson.id === id ? { ...lesson, [field]: value } : lesson
+    const updateLesson = (index: number, field: keyof Lesson, value: string | number) => {
+        setLessons(prev => prev.map((lesson, idx) =>
+            idx === index ? { ...lesson, [field]: value } : lesson
         ));
     };
 
@@ -96,11 +119,11 @@ export function LessonManage({
         const sorted = sortLessons(newLessons);
         setLessons(sorted);
 
-        const debugInfo = sorted
-            .map(l => `${l.title || 'Untitled'} (order: ${l.order})`)
-            .join(" | ");
-        showToast("info", "[DEBUG] After Up", debugInfo);
-        console.info(`After Up: ${debugInfo}.`)
+        // const debugInfo = sorted
+        //     .map(l => `${l.title || 'Untitled'} (order: ${l.order})`)
+        //     .join(" | ");
+        // showToast("info", "[DEBUG] After Up", debugInfo);
+        // console.info(`After Up: ${debugInfo}.`)
     };
 
     // ========== DOWN ==========
@@ -123,11 +146,11 @@ export function LessonManage({
         const sorted = sortLessons(newLessons);
         setLessons(sorted);
 
-        const debugInfo = sorted
-            .map(l => `${l.title || 'Untitled'} (order: ${l.order})`)
-            .join(" | ");
-        showToast("info", "[DEBUG] After Down", debugInfo);
-        console.info(`After Down: ${debugInfo}.`)
+        // const debugInfo = sorted
+        //     .map(l => `${l.title || 'Untitled'} (order: ${l.order})`)
+        //     .join(" | ");
+        // showToast("info", "[DEBUG] After Down", debugInfo);
+        // console.info(`After Down: ${debugInfo}.`)
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -144,19 +167,24 @@ export function LessonManage({
         try {
             await getCsrfToken();
 
+            const offset = initial.length > 0 ? 0 : lessonsLength;
             const payload = lessons.map((lesson, idx) => ({
                 ...lesson,
-                order: idx + 1
+                order: offset + idx + 1
             }));
 
+            let responseData;
             if (initial.length > 0) {
-                await updateLessons(courseId, payload);
+                responseData = await updateLessons(courseId, payload);
                 showToast('success', 'Success!', 'Lessons updated successfully');
             } else {
-                await createLessons(courseId, payload);
+                responseData = await createLessons(courseId, payload);
                 showToast('success', 'Success!', `${payload.length} lessons created`);
             }
 
+            if (responseData?.lessons) {
+                setLessons(sortLessons(responseData.lessons));
+            }
             onSuccess();
             closeModal();
         } catch (err: any) {
@@ -190,7 +218,7 @@ export function LessonManage({
                             <div className="flex items-center gap-3">
                                 <h3 className="font-medium text-lg">Lesson {index + 1}</h3>
                                 <span className="text-xs font-mono font-semibold px-2.5 py-1 nz-background-primary rounded-md border">
-                                    DB Order: {lesson.order}
+                                    DB Order: {lesson.order || index + 1}
                                 </span>
                             </div>
                             <div className="flex items-center">
@@ -218,7 +246,7 @@ export function LessonManage({
                                         type="button"
                                         variant="btn_destructive"
                                         size="sm"
-                                        onClick={() => removeLesson(lesson.id)}
+                                        onDoubleClick={() => removeLesson(lesson.id)}
                                     >
                                         <Trash2 className="w-4 h-4" />
                                     </Button>
@@ -230,7 +258,7 @@ export function LessonManage({
                             <label className="block text-sm font-medium mb-1.5">Lesson Title</label>
                             <Input
                                 value={lesson.title}
-                                onChange={(e) => updateLesson(lesson.id, 'title', e.target.value)}
+                                onChange={(e) => updateLesson(index, 'title', e.target.value)}
                                 placeholder="e.g. Variables and Data Types"
                             />
                         </div>
@@ -241,7 +269,7 @@ export function LessonManage({
                                 <label className="block text-sm font-medium mb-1.5">Lesson Content</label>
                                 <Textarea
                                     value={lesson.content}
-                                    onChange={(e) => updateLesson(lesson.id, 'content', e.target.value)}
+                                    onChange={(e) => updateLesson(index, 'content', e.target.value)}
                                     rows={10}
                                     placeholder="Lesson material goes here..."
                                     className="font-mono text-sm"
@@ -252,7 +280,7 @@ export function LessonManage({
                                 <label className="block text-sm font-medium mb-1.5">URL (Video or Image)</label>
                                 <Input
                                     value={lesson.url || ''}
-                                    onChange={(e) => updateLesson(lesson.id, 'url', e.target.value)}
+                                    onChange={(e) => updateLesson(index, 'url', e.target.value)}
                                     placeholder="https://youtube.com/... or image link"
                                 />
                             </div>
@@ -263,7 +291,7 @@ export function LessonManage({
 
             {/* Кнопки внизу */}
             <div className="sticky bottom-0 nz-background-primary pt-6 border-t flex gap-3">
-                <Button type="button" variant="btn_secondary" onClick={closeModal} disabled={loading} className="flex-1">
+                <Button type="button" variant="btn_secondary" onClick={deleted ? onSuccess : closeModal} disabled={loading} className="flex-1">
                     Cancel
                 </Button>
                 <Button type="submit" variant="btn_success" disabled={loading} className="flex-1">

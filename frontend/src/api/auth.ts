@@ -3,7 +3,7 @@ import { LoginPayload, RegisterPayload } from '../types/auth';
 import Cookies from 'js-cookie';
 
 
-export async function checkSession(): Promise<{ authenticated: boolean }> {
+export async function checkSession(): Promise<{ authenticated: boolean, banned: any }> {
     const response = await axios.get(`${API_BASE}/user/check-session/`, {
         withCredentials: true,
     });

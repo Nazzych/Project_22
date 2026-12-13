@@ -1,10 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Users, ChevronDown, ChevronUp, SendHorizonal, MessageCirclePlusIcon, MessageSquare, Pen, Heart, Repeat, MessageCircleMore, Share2, VolumeOff, XCircle, BadgeCheck, ClipboardCheck } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import axios from 'axios';
-import { cn } from '../lib/cn';
-
+import { ArrowLeft, Users, ChevronDown, ChevronUp, SendHorizonal, MessageCirclePlusIcon, MessageSquare, MessageCircleMore, Link as LINK, VolumeOff, XCircle, BadgeCheck, ClipboardCheck } from 'lucide-react';
 import { PostManage } from '../components/shared/modal/modals/forum/PostManage'
 import { ChannelManage } from '../components/shared/modal/modals/forum/ChannelManager';
 import { ConfirmModal } from '../components/shared/modal/ConfirmModal'
@@ -22,8 +18,10 @@ import { useProfile } from '../contexts/ProfileContext';
 import { Tooltip } from '../components/Tooltip';
 import { UserProfileModal } from '../components/shared/modal/modals/profile/UserProfileModal';
 import { Image, ImageFallback } from '../components/Image';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useShare } from '../providers/ShareProvider';
-
+import { cn } from '../lib/cn';
+import axios from 'axios';
 
 export function ChannelPage () {
     const { channelId } = useParams<{ channelId: string }>();
@@ -426,19 +424,19 @@ export function ChannelPage () {
                                         transition={{ duration: 0.45 }}
                                         className="mt-6 overflow-hidden"
                                     >
-                                        <span className="text-xs nz-text-m block">Description</span>
+                                        <span className="text-xs text-zinc-400 block">Description</span>
                                         <pre className="text-zinc-200 leading-relaxed font-medium">
                                             {channel.description || "No description available."}
                                         </pre>
-                                        <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm nz-text-muted">
+                                        <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm text-zinc-400">
                                             <div>
-                                                <span className="text-xs nz-text-m block">Created</span>
+                                                <span className="text-xs text-zinc-400 block">Created</span>
                                                 <span className="font-medium text-white">
                                                     {formatDateNumeric(channel.created_at)}
                                                 </span>
                                             </div>
                                             <div>
-                                                <span className="text-xs nz-text-m block">Subscribers</span>
+                                                <span className="text-xs text-zinc-400 block">Subscribers</span>
                                                 <span className="font-medium text-white">
                                                     {channel.subscribers?.toLocaleString() || 0}
                                                 </span>
@@ -453,7 +451,7 @@ export function ChannelPage () {
                                                     </>
                                                 ) : (
                                                     <>
-                                                        <Share2 className="w-4 h-5" />Share
+                                                        <LINK className="w-4 h-5" />Share
                                                     </>
                                                 )}
                                             </Button>

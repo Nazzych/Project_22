@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Input } from '../components/ui/Input';
 import { Select } from '../components/ui/Select';
 import { Button } from '../components/ui/Button';
+import { getLanguageOptions } from '../lib/language';
 import { Switch } from '../components/ui/Switch';
 import { ChallengeCard } from '../components/shared/cards/ChallengeCard';
 import { useToast } from '../hooks/useToast';
@@ -154,13 +155,7 @@ export function ChallengeList() {
                         <Select
                             className="w-full md:w-[150px] nz-background-accent rounded-xl"
                             placeholder="Language"
-                            options={[
-                                { value: 'js', label: 'JavaScript' },
-                                { value: 'py', label: 'Python' },
-                                { value: 'ts', label: 'TypeScript' },
-                                { value: 'cpp', label: 'C++' },
-                                { value: 'java', label: 'Java' },
-                            ]}
+                            options={getLanguageOptions(['js', 'py', 'ts', 'cpp', 'java'])}
                             value={language}
                             onChange={(value) => setLanguage(value)}
                         />

@@ -240,12 +240,12 @@ export function ProjectsHub() {
                                             <div className="hidden lg:block">
                                                 <div className="relative">
                                                     {/* Banner */}
-                                                    <div className="h-40 rounded-3xl overflow-hidden relative border border-white/10">
+                                                    {/* <div className="h-40 rounded-3xl overflow-hidden relative border border-white/10">
                                                         <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-secondary/20 to-primary/20 animate-pulse-neon" />
                                                         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
                                                         <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-background to-transparent" />
                                                     </div>
-                                                    {/* Profile Info */}
+                                                    Profile Info 
                                                     <div className="px-2 md:px-10 -mt-20 relative z-10 p-4 nz-background-primary rounded-b-3xl">
                                                         <div className="flex flex-col md:flex-row items-start md:items-end gap-6">
                                                             <div className="relative group w-fit">
@@ -295,12 +295,12 @@ export function ProjectsHub() {
                                                                 <p className='nz-text-muted'>{profile?.profile.current_streak || 0} day streak</p>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <Button onClick={() => handleClick()} size='wf' variant="btn_primary" className='my-4 rounded-xl border-none'>
+                                                    </div> */}
+                                                    <Button onClick={() => handleClick()} size='wf' variant="btn_primary" className='rounded-xl border-none'>
                                                         <Plus className='h-6 w-6 mr-2' />
                                                         Add Project
                                                     </Button>
-                                                    <div className='mb-4'>
+                                                    <div className='my-4'>
                                                         <Card size='wf' variant='card_primary' className='border-none'>
                                                             <CardContent className='pt-4'>
                                                                 <h1 className='flex flex-row gap-2 items-center nz-text-primary ml-1 text-md font-bold'>
