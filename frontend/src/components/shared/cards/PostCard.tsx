@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { MessageSquare, Heart, Repeat, Pen, ChevronDown, ChevronUp, BadgeCheck, MoreVertical, Edit, Trash2, Share2, Flag } from 'lucide-react';
+import { MessageSquare, Heart, Repeat, Pen, ChevronDown, ChevronUp, BadgeCheck, Edit, Trash2, Link, Flag } from 'lucide-react';
 import { formatDateNumeric, formatRelativeTime } from '../../../lib/formatDate';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ActionsCell } from '../../ActionCell';
@@ -132,11 +132,11 @@ export function PostCard({
             <div id={`post-${post.id}`} className="nz-background-secondary rounded-2xl max-h-[500px] p-4 space-y-4 border overflow-y-auto transition-all duration-300 cursor-default">
                 <div className='flex justify-between items-center mb-2'>
                     <div className='flex flex-wrap items-center gap-4'>
-                        <div className="w-12 h-12 nz-background-accent rounded-full flex items-center justify-center text-white font-bold border-2">
+                        <div className="w-12 h-12 nz-background-accent rounded-full flex items-center justify-center nz-foreground font-bold border-2">
                             {logo && <ImageFallback className='rounded-full' src={logo} alt={post.author.username} title={post.author.first_name[0]} titleSize='text-xl' />}
                         </div>
                         <div>
-                            <p className="text-white" onClick={() => OpenUserProfile(post.author)}>{name} | <span className='text-[12px] font-bold nz-text-muted hover:underline cursor-pointer'>@{post.author.username}</span></p>
+                            <p className="nz-foreground" onClick={() => OpenUserProfile(post.author)}>{name} | <span className='text-[12px] font-bold nz-text-muted hover:underline cursor-pointer'>@{post.author.username}</span></p>
                             <p className="nz-text-muted text-sm">{formatDateNumeric(post.created_at)} | {formatRelativeTime(post.created_at, true)}</p>
                         </div>
                     </div>
@@ -155,7 +155,7 @@ export function PostCard({
                                 actions={[
                                     { label: "Edit", icon: <Edit className="w-4 h-4" />, onClick: () => OpenEditPost(post), variant: 'edit' },
                                     { label: "Delete", icon: <Trash2 className="w-4 h-4" />, onClick: () => clickDeletePost(post.id), variant: 'danger' },
-                                    { label: "Share", icon: <Share2 className="w-4 h-4" />, onClick: () => handleShare(post), variant: 'share' },
+                                    { label: "Share", icon: <Link className="w-4 h-4" />, onClick: () => handleShare(post), variant: 'share' },
                                 ]}
                             />
                         )}
@@ -219,13 +219,13 @@ export function PostCard({
                     >
                         {/* Заголовок коментарів */}
                         <div className="p-4 border-b flex items-center justify-between">
-                            <p className="font-medium text-white flex items-center gap-2">
+                            <p className="font-medium nz-foreground flex items-center gap-2">
                                 <MessageSquare className="w-5 h-5" />
                                 Comments <span className="nz-text-muted">{comments.length}</span>
                             </p>
                             <button
                                 onClick={() => setShowComments(false)}
-                                className="nz-text-muted hover:text-white p-1 px-2 rounded-lg hover:nz-background-accent"
+                                className="nz-text-muted hover:nz-foreground p-1 px-2 rounded-lg hover:nz-background-accent"
                             >
                                 ✕
                             </button>
@@ -241,7 +241,7 @@ export function PostCard({
                                             <div className="flex items-center gap-3">
                                                 <Avatar size="sm" src={comment.author.profile.avatar_url} alt={comment.author.username} />
                                                 <div>
-                                                    <p className="w-fit font-medium text-white text-xs hover:underline cursor-pointer">@{comment.author.username}</p>
+                                                    <p className="w-fit font-medium nz-foreground text-xs hover:underline cursor-pointer">@{comment.author.username}</p>
                                                     <p className="text-xs cursor-text">{comment.content}</p>
                                                 </div>
                                             </div>

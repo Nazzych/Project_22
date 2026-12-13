@@ -13,7 +13,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
 from rest_framework import status
-from core.permissions.permissions import isAuthenticated
+from core.permissions.permissions import isAuthenticated, IsNotBanned
 from dateutil.parser import parse
 from .send_message import send_password_email
 from .permissions import login_required_api

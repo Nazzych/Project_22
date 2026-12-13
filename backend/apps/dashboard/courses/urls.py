@@ -12,5 +12,5 @@ router.register (r"", CourseViewSet, basename = "admin-courses")
 #Налаштування силок.
 urlpatterns = [
     path ("", include (router.urls)),
-    path ("lessons/reorder/", CourseViewSet.as_view ({"put": "reorder_lessons"}), name = "lessons-update")
+    path ("lessons-update/", CourseViewSet.as_view ({"put": "update_lessons"}), name = "lessons-update")
 ]

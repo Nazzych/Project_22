@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
     UserIcon, MapPin, Mail, Youtube, Github, Twitter, Linkedin,
-    ShieldCheck, AtSign, Trash2, FileText, Lock, XCircle
+    ShieldCheck, AtSign, Trash2, FileText, Lock, Crown
 } from 'lucide-react';
 import { Button } from '../../../../ui/Button';
 import { Input } from '../../../../ui/Input';
@@ -141,7 +141,7 @@ export function AdminEditUserModal({ user, onSuccess }: AdminEditUserModalProps)
             x: false,
             title: (
                 <div className='w-fit flex flex-row justify-center items-center gap-2 nz-background-secondary px-4 py-1 rounded-lg'>
-                    <Lock className="w-5 h-5 text-primary" /> Ban user - "{user_id}"
+                    <Lock className="w-5 h-5 text-primary" /> Ban user - "ID: {user_id}"
                 </div>
             ),
             content: (
@@ -267,7 +267,7 @@ export function AdminEditUserModal({ user, onSuccess }: AdminEditUserModalProps)
             </aside>
 
             {/* Main Content */}
-            <section className="flex-1 p-6 overflow-y-auto">
+            <section className="flex-1 p-3 overflow-y-auto">
                 <div className='flex items-center justify-between flex-wrap gap-4 mb-8 p-2 nz-background-accent border rounded-3xl'>
                     <div className='flex items-center flex-wrap gap-4'>
                         <Avatar
@@ -281,6 +281,15 @@ export function AdminEditUserModal({ user, onSuccess }: AdminEditUserModalProps)
                         </div>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
+                        {user.is_staff && (
+                            <span className='flex items-center justify-center p-1 nz-bg-info nz-text-info border border-1.5 rounded-lg'>
+                                {user.is_superuser ? (
+                                    <Crown className='w-4 h-4' />
+                                ) : (
+                                    <ShieldCheck className='w-4 h-4' />
+                                )}
+                            </span>
+                        )}
                         <Button onDoubleClick={() => deleteUser(user.id)} size='sm' variant="btn_destructive" className="w-full relative">
                             <Trash2 className="w-4 h-4" />
                             <span className='absolute -bottom-0.5 font-bold right-1.5 text-[8px]'>Double</span>

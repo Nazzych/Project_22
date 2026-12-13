@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Users, BadgeCheck, Share2, Edit, Trash2} from 'lucide-react';
+import { Users, BadgeCheck, Link, Edit, Trash2} from 'lucide-react';
 import { useProfile } from '../../../contexts/ProfileContext'
 import { useShare } from '../../../providers/ShareProvider';
 import { Channels } from '../../../types/forum';
@@ -73,7 +73,7 @@ export function ChannelsSection({
                                                 actions={[
                                                     { label: "Edit", icon: <Edit className="w-4 h-4" />, onClick: () => OpenEditChannel(channel), variant: 'edit' },
                                                     { label: "Delete", icon: <Trash2 className="w-4 h-4" />, onClick: () => handleDeleteChannel(channel.id), variant: 'danger' },
-                                                    { label: "Share", icon: <Share2 className="w-4 h-4" />, onClick: () => handleShare(channel), variant: 'share' },
+                                                    { label: "Share", icon: <Link className="w-4 h-4" />, onClick: () => handleShare(channel), variant: 'share' },
                                                 ]}
                                             />
                                         )}

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { Loader } from '../components/ui/Loader';
-import { checkSession } from '../api/auth';
 import { useProfile } from '../contexts/ProfileContext';
+import { checkSession } from '../api/auth';
 
 export function ProtectedRoute() {
     const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
@@ -12,6 +12,11 @@ export function ProtectedRoute() {
             try {
                 const data = await checkSession();
                 setIsAuthenticated(data.authenticated);
+                if (data.banned) {
+                    window.location.href = '/banned';
+                    return;
+                }
+                    setIsAuthenticated(true);
             } catch (error) {
                 setIsAuthenticated(false);
             }
@@ -31,19 +36,19 @@ export function AdminRoute() {
 
     useEffect(() => {
         const verify = async () => {
-        try {
-            const data = await checkSession();
-            setUser({
-            authenticated: data.authenticated,
-            is_staff: profile?.is_staff ?? false,
-            });
-        } catch (error) {
-            setUser({ authenticated: false, is_staff: false });
-        }
+            try {
+                const data = await checkSession();
+                setUser({
+                    authenticated: data.authenticated,
+                    is_staff: profile?.is_staff ?? false,
+                });
+            } catch (error) {
+                setUser({ authenticated: false, is_staff: false });
+            }
         };
 
         if (profile !== undefined && profile !== null) {
-        verify();
+            verify();
         }
     }, [profile]);
 

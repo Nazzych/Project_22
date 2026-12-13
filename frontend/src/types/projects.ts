@@ -1,3 +1,6 @@
+import { getLanguageDisplayName } from '../lib/language';
+
+
 export type FileExplorerProps = {
     node: FileNode;
     onFileOpen: (file: FileNode) => void;
@@ -88,7 +91,6 @@ export interface ActionsCellPropsProj {
     onShare: () => void;
 }
 
-
 export type FullscreenFileViewProps = {
     fileContent: string;
     editContent: string;
@@ -102,33 +104,33 @@ export type FullscreenFileViewProps = {
 };
 
 export const extensionToLanguage: Record<string, string> = {
-    js: 'JavaScript',
-    ts: 'TypeScript',
-    tsx: 'TypeScript',
-    py: 'Python',
-    pyc: 'Python (compiled)',
-    json: 'JSON',
-    html: 'HTML',
-    css: 'CSS',
-    scss: 'SCSS',
-    md: 'Markdown',
-    ini: 'INI',
-    yml: 'YAML',
-    yaml: 'YAML',
-    pem: 'PEM',
-    txt: 'TXT',
-    pdf: 'PDF',
-    csv: 'Csv',
-    sqlite3: 'Sqlite3',
-    xml: 'XML',
-    c: 'C',
-    cpp: 'CPP',
-    cs: 'CSharp',
-    go: 'Go',
-    java: 'Java',
-    dart: 'Dart',
-    rust: 'Rust',
-    swift: 'Swift',
+    js: getLanguageDisplayName('js'),
+    ts: getLanguageDisplayName('ts'),
+    tsx: getLanguageDisplayName('tsx'),
+    py: getLanguageDisplayName('py'),
+    pyc: getLanguageDisplayName('pyc'),
+    json: getLanguageDisplayName('json'),
+    html: getLanguageDisplayName('html'),
+    css: getLanguageDisplayName('css'),
+    scss: getLanguageDisplayName('scss'),
+    md: getLanguageDisplayName('md'),
+    ini: getLanguageDisplayName('ini'),
+    yml: getLanguageDisplayName('yml'),
+    yaml: getLanguageDisplayName('yaml'),
+    pem: getLanguageDisplayName('pem'),
+    txt: getLanguageDisplayName('txt'),
+    pdf: getLanguageDisplayName('pdf'),
+    csv: getLanguageDisplayName('csv'),
+    sqlite3: getLanguageDisplayName('sqlite3'),
+    xml: getLanguageDisplayName('xml'),
+    c: getLanguageDisplayName('c'),
+    cpp: getLanguageDisplayName('cpp'),
+    cs: getLanguageDisplayName('cs'),
+    go: getLanguageDisplayName('go'),
+    java: getLanguageDisplayName('java'),
+    dart: getLanguageDisplayName('dart'),
+    rust: getLanguageDisplayName('rust'),
+    swift: getLanguageDisplayName('swift'),
     bath: 'Bath',
     shadowroot: 'ShadowRoot',
 };
@@ -159,6 +161,7 @@ export const languageColors: Record<string, string> = {
     C: 'bg-gradient-to-r from-blue-400 to-blue-600',
     CPP: 'bg-gradient-to-r from-blue-400 to-blue-600',
     CSharp: 'bg-gradient-to-r from-green-400 to-green-600',
+    'C++': 'bg-gradient-to-r from-blue-400 to-blue-600',
     Dart: 'bg-gradient-to-r from-blue-400 to-blue-600',
     Rust: 'bg-gradient-to-r from-orange-400 to-orange-600',
     Swift: 'bg-gradient-to-r from-orange-400 to-orange-600',

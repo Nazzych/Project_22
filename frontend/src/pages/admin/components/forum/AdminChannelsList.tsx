@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { XCircle, BadgeCheck, Users, Trash2, Edit, Share2 } from 'lucide-react';
+import { XCircle, BadgeCheck, Users, Trash2, Edit, Link } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import { Channels } from '../../../../types/forum';
@@ -146,7 +146,7 @@ export default function AdminChannelsList() {
                                                     actions={[
                                                         { label: "Edit", icon: <Edit className="w-4 h-4" />, onClick: () => OpenEditChannel(channel), variant: 'edit' },
                                                         { label: "Delete", icon: <Trash2 className="w-4 h-4" />, onClick: () => handleDeleteChannel(channel.id), variant: 'danger' },
-                                                        { label: "Share", icon: <Share2 className="w-4 h-4" />, onClick: () => {}, variant: 'share' },
+                                                        { label: "Share", icon: <Link className="w-4 h-4" />, onClick: () => {}, variant: 'share' },
                                                     ]}
                                                 />
                                             )}

@@ -67,7 +67,7 @@ def update_lesson_progress (request, lesson_id):
     lesson = get_object_or_404 (Lesson, id = lesson_id)
 
 #* === СТАВИМ УРОК ЯК РОЗБЛОКОВАНИЙ Й ВИКОНАНИЙ ===
-    progress, _ = UserLessonProgress.objects.get_or_create (
+    progress, _ = UserLessonProgress.objects.update_or_create(
         user = user,
         lesson = lesson,
         defaults = {
@@ -89,7 +89,7 @@ def update_lesson_progress (request, lesson_id):
             lesson = next_lesson,
             defaults = {"is_unlocked": True, "is_completed": False}
         )
-
+    print (f"Unlock: {progress.is_unlocked} | Complete: {progress.is_completed}")
     return Response ({
         "type": "success",
         "message": "Lesson progress updated",

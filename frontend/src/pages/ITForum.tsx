@@ -388,7 +388,7 @@ export function ITForum() {
                         <div>
                             <div className='flex items-center flex-wrap justify-between gap-4 mb-4'>
                                 <div className='flex items-center flex-wrap gap-4'>
-                                    <h2 className="flex items-center text-2xl font-bold text-white gap-1">
+                                    <h2 className="flex items-center text-2xl font-bold nz-foreground gap-1">
                                         <Hash className="w-5 h-5" />
                                         Categories
                                     </h2>
@@ -451,7 +451,7 @@ export function ITForum() {
                         {/* Recent Posts */}
                         <div>
                             <div className='flex items-center flex-wrap justify-between gap-4 mb-4'>
-                                <h2 className="flex items-center text-2xl font-bold text-white gap-1">
+                                <h2 className="flex items-center text-2xl font-bold nz-foreground gap-1">
                                     <MessageCircleMore className="w-5 h-5" />
                                     Recent Discussions
                                 </h2>

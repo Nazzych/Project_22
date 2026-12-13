@@ -1,8 +1,9 @@
 # models.py (courses/).
 #*Підключення бібліотек.
 from django.core.exceptions import PermissionDenied
-from django.contrib.auth.models import User
+from django.db.models.signals import post_delete
 from django.db import models, transaction
+from django.dispatch import receiver
 from django.conf import settings
 
 
@@ -64,18 +65,29 @@ class Lesson (models.Model):
     def __str__ (self):
         return f"{self.course.title} - {self.title}"
 
-    def save (self, *args, **kwargs):
-        if self.order is None or self.order == 0:
-            with transaction.atomic():
-                max_order = Lesson.objects.filter (course = self.course).aggregate (models.Max ("order"))["order__max"]
-                self.order = (max_order or 0) + 1
-        elif Lesson.objects.filter (course = self.course, order = self.order).exclude (pk = self.pk).exists():
-            with transaction.atomic():
-                Lesson.objects.filter (
-                    course = self.course, 
-                    order__gte = self.order
-                ).exclude (pk = self.pk).update (order = models.F ("order") + 1)
-        super().save (*args, **kwargs)
+    def save(self, *args, **kwargs):
+            """Просте автопризначення черговості лише для нових уроків"""
+            if self.pk is None:
+                if self.order is None or self.order == 0:
+                    max_order = Lesson.objects.filter(course=self.course).aggregate(
+                        models.Max('order')
+                    )['order__max'] or 0
+                    self.order = max_order + 1
+            super().save(*args, **kwargs)
+
+    @receiver(post_delete, sender='courses.Lesson')
+    def reorder_lessons_on_delete(sender, instance, **kwargs):
+        """При видаленні уроку просто зсуваємо наступні без колізій"""
+        with transaction.atomic():
+            # Сортуємо за зростанням, щоб SQLite оновлювала їх послідовно
+            lessons_to_update = Lesson.objects.filter(
+                course=instance.course,
+                order__gt=instance.order
+            ).order_by('order')
+            
+            for lesson in lessons_to_update:
+                lesson.order -= 1
+                lesson.save(update_fields=['order'])
 
 #Клас прогресу курсу.
 class UserLessonProgress (models.Model):

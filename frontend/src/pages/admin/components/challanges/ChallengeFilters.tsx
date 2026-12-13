@@ -3,6 +3,7 @@ import { X, Search } from 'lucide-react';
 import { Input } from '../../../../components/ui/Input';
 import { Select } from '../../../../components/ui/Select';
 import { Button } from '../../../../components/ui/Button';
+import { getLanguageOptions } from '../../../../lib/language';
 
 interface ChallengeFiltersProps {
     search: string;
@@ -51,16 +52,7 @@ export default function ChallengeFilters({
             <Select
                 className="w-full lg:w-[160px] nz-background-primary rounded-xl"
                 placeholder="Language"
-                options={[
-                    { value: 'py', label: 'Python' },
-                    { value: 'go', label: 'Go' },
-                    { value: 'js', label: 'JavaScript' },
-                    { value: 'ts', label: 'TypeScript' },
-                    { value: 'java', label: 'Java' },
-                    { value: 'cpp', label: 'C++' },
-                    { value: 'cs', label: 'C#' },
-                    { value: 'c', label: 'C' },
-                ]}
+                options={getLanguageOptions(['py', 'go', 'js', 'ts', 'java', 'cpp', 'cs', 'c'])}
                 value={language}
                 onChange={setLanguage}
             />

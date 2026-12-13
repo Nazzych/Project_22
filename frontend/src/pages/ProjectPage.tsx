@@ -1,4 +1,4 @@
-import { ArrowLeft, Star, Calendar, Github, TriangleAlert, Code2, MessageCircle, GitBranch, FileText, File, LineChart, FolderTree, CircleDot, BookOpen, Book, Tag, XCircle, Folder, Save, Fullscreen, Copy, X, FolderOpen, MinusCircle, Download, CopyCheck, Check, MonitorDot, Activity, Archive, CheckCircle2, Edit, Trash2, Share2 } from 'lucide-react';
+import { ArrowLeft, Star, Calendar, Github, TriangleAlert, Code2, MessageCircle, GitBranch, FileText, File, LineChart, FolderTree, CircleDot, BookOpen, Book, Tag, XCircle, Folder, Save, Fullscreen, Copy, CopyCheck, X, FolderOpen, MinusCircle, Download, ClipboardCheck, Check, MonitorDot, Activity, Archive, CheckCircle2, Edit, Trash2, Link as LINK } from 'lucide-react';
 import { FullscreenFileView } from '../components/shared/modal/modals/projects/FileView';
 import { useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown'
@@ -506,12 +506,12 @@ const ProjectPage = () => {
                                 >
                                     {copiedLink ? (
                                         <>
-                                            <CopyCheck className="h-4 w-4 text-green-400" />
+                                            <ClipboardCheck className="h-4 w-4 text-green-400" />
                                             <span className='text-green-400'>Copied!</span>
                                         </>
                                     ) : (
                                         <>
-                                            <Share2 className="h-4 w-4 text-sky-400" />
+                                            <LINK className="h-4 w-4 text-sky-400" />
                                             <span className='text-sky-400'>Share</span>
                                         </>
                                     )}
@@ -685,7 +685,7 @@ const ProjectPage = () => {
                                                     {currentFolder?.children?.map((entry: FileNode, idx: number) => (
                                                         <tr
                                                             key={idx}
-                                                            className={cn("border-y hover:nz-background-accent hover:nz-text-hover cursor-default", entry.name === selectedFile?.name ? "nz-bg-primary nz-text-primary" : "")}
+                                                            className={cn("border-y hover:nz-background-accent hover:nz-text-hover cursor-default", entry.name === selectedFile?.name ? "nz-background-primary nz-text-primary" : "")}
                                                             onClick={() => {
                                                                 if (entry.type === "folder") {
                                                                     setHistory([...history, currentFolder]);
@@ -746,7 +746,7 @@ const ProjectPage = () => {
                                                                         },
                                                                         { 
                                                                             label: "Share", 
-                                                                            icon: <Share2 className="w-4 h-4" />, 
+                                                                            icon: <LINK className="w-4 h-4" />, 
                                                                             onClick: () => console.log("Share project", entry.file_id) 
                                                                         },
                                                                     ]}
@@ -779,10 +779,10 @@ const ProjectPage = () => {
                                                             </div>
                                                             <div className="flex flex-wrap sm:flex-nowrap p-4 md:p-2 justify-between items-center gap-2 md:gap-3">
                                                                 {getFileError ? (
-                                                                <p className="flex items-center gap-2 font-bold text-red-500">
-                                                                    <TriangleAlert className="w-5 h-5" />
-                                                                    No can get the file!
-                                                                </p>
+                                                                    <p className="flex items-center gap-2 font-bold text-red-500">
+                                                                        <TriangleAlert className="w-5 h-5" />
+                                                                        No can get the file!
+                                                                    </p>
                                                                 ) : (
                                                                     <div className="inline-flex flex-wrap sm:flex-nowrap rounded-full overflow-hidden border border-zinc-700 bg-zinc-900/80">
                                                                         <Button
